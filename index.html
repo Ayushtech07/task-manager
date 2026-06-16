@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+    <header class="header">
+        <h1>📋 Advanced Task Manager</h1>
+
+        <button id="themeToggle" class="theme-btn">
+            Toggle Theme
+        </button>
+    </header>
+
+    <!-- Attributes vs Properties Demo -->
+    <section class="card">
+        <h2>Attributes vs Properties</h2>
+
+        <input
+            type="text"
+            id="propertyInput"
+            value="Initial Value"
+        >
+
+        <button id="compareBtn">
+            Compare Attribute & Property
+        </button>
+
+        <div id="comparisonOutput"></div>
+
+        <!--
+            input.value
+            → Current value in memory
+
+            getAttribute("value")
+            → Original HTML attribute value
+        -->
+    </section>
+
+    <!-- Task Form -->
+    <section class="card">
+        <h2>Create Task</h2>
+
+        <form id="taskForm">
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task"
+                required
+            >
+
+            <select id="taskCategory">
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+            </select>
+
+            <button type="submit">
+                Add Task
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Bonus Search -->
+    <section class="card">
+        <h2>Search Tasks</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search task..."
+        >
+    </section>
+
+    <!-- Bonus Filter -->
+    <section class="card">
+        <h2>Filter By Category</h2>
+
+        <select id="filterCategory">
+            <option value="All">All</option>
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+        </select>
+    </section>
+
+    <!-- Counters -->
+    <section class="stats">
+
+        <div class="stat-card">
+            Total:
+            <span id="totalTasks">0</span>
+        </div>
+
+        <div class="stat-card">
+            Completed:
+            <span id="completedTasks">0</span>
+        </div>
+
+        <div class="stat-card">
+            Pending:
+            <span id="pendingTasks">0</span>
+        </div>
+
+    </section>
+
+    <!-- Clear All -->
+    <section class="card">
+        <button id="clearAll">
+            Clear All Tasks
+        </button>
+    </section>
+
+    <!-- Task Container -->
+    <section class="card">
+        <h2>Task List</h2>
+
+        <!-- Event Delegation Parent -->
+        <div id="taskContainer">
+
+        </div>
+    </section>
+
+    <!-- Event Propagation -->
+    <section class="card">
+        <h2>Event Propagation Demo</h2>
+
+        <div id="grandparent" class="grandparent">
+            Grandparent
+
+            <div id="parent" class="parent">
+                Parent
+
+                <button id="childBtn" class="child">
+                    Child Button
+                </button>
+
+            </div>
+
+        </div>
+
+        <p>
+            Open browser console to see
+            bubbling and capturing order.
+        </p>
+
+    </section>
+
+    <!-- Browser Rendering Pipeline -->
+    <section class="card">
+        <h2>Browser Rendering Pipeline</h2>
+
+        <div class="pipeline">
+
+            <div class="step">HTML</div>
+            <div class="arrow">↓</div>
+
+            <div class="step">Parsing</div>
+            <div class="arrow">↓</div>
+
+            <div class="step">Tokenization</div>
+            <div class="arrow">↓</div>
+
+            <div class="step">DOM Tree</div>
+            <div class="arrow">+</div>
+
+            <div class="step">CSS</div>
+            <div class="arrow">↓</div>
+
+            <div class="step">CSSOM Tree</div>
+            <div class="arrow">↓</div>
+
+            <div class="step">
+                DOM Tree + CSSOM Tree
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="step">
+                Render Tree
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Explanation -->
+    <section class="card">
+        <h2>Rendering Explanation</h2>
+
+        <ul>
+            <li>
+                Browser parses HTML and creates DOM Tree.
+            </li>
+
+            <li>
+                Browser parses CSS and creates CSSOM Tree.
+            </li>
+
+            <li>
+                DOM + CSSOM combine to form Render Tree.
+            </li>
+
+            <li>
+                Layout calculates positions.
+            </li>
+
+            <li>
+                Paint draws pixels on screen.
+            </li>
+
+            <li>
+                Composite merges layers.
+            </li>
+
+        </ul>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
